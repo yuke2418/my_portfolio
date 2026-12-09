@@ -62,7 +62,7 @@
 
         /* フチなし・黒字オンリー・極太・斜めの名前タイトル */
         .name-title {
-            font-size: 8rem;               /* パソコンでの超特大サイズ */
+            font-size: 9rem;               /* パソコンでの超特大サイズ */
             font-family: 'Times New Roman', Times, serif; /* 洗練された大人のセリフ体フォント */
             font-weight: 900;              /* 極太 */
             color: #000000;                /* 黒字オンリー */
@@ -164,6 +164,54 @@
             60% { transform: translate(-50%, -5px); }
         }
 
+        /* ☕ 趣味・ハマってることのセクション */
+        .about-section {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .about-section h2 {
+            margin-bottom: 40px;
+            letter-spacing: 4px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 2rem;
+        }
+
+        .about-container {
+            display: flex;
+            flex-direction: column; /* 縦に並べる */
+            gap: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .about-card {
+            padding: 25px;
+            border: 1px solid #000000;
+            background-color: rgba(255, 255, 255, 0.6); /* 写真の上でも読めるように */
+        }
+
+        .about-card h3 {
+            font-size: 1.1rem;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #000000;
+        }
+
+        .about-card ul {
+            list-style: none;
+            line-height: 2;
+        }
+
+        .about-card li::before {
+            content: "▸ ";
+        }
+
         /* 📱 画面の横幅が 768px 以下（スマホ）のときだけ適用 */
         @media (max-width: 768px) {
             body {
@@ -217,13 +265,37 @@
         <div class="scroll-arrow">▼ Scroll Down</div>
     </section>
 
+    <section class="about-section">
+        <h2>ABOUT ME</h2>
+        <div class="about-container">
+            <div class="about-card">
+                <h3>簡単に自己紹介</h3>
+                <ul>
+                    <li>名前　　　： 植木 悠介　ニックネーム：ゆけ</li>
+                    <li>所属　　　： 大阪電気通信大学 情報通信工学部 情報工学科</li>
+                    <li>サークル　： プログラミング研究会</li>
+                    <li>特技　　　： デザイン</li>
+                    <li>趣味　　　： 御朱印、御城印集め</li>
+                    <li>好きなこと： ボーリング、カラオケ</li>
+                </ul>
+            </div>
+            <div class="about-card">
+                <h3>ひとこと</h3>
+                <ul>
+                    <li>ページを見ていただきありがとうございます！
+                        ゆけです。ひたすらふざけてるページとなってますが、僕のことに関しては結構わかると思いますので楽しく見ていただけると幸いです。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
     <section class="menu-section">
         <h2>CONTENTS</h2>
         <div class="menu-container">
             <a href="life.html" class="menu-item">yuke人生史</a>
             <a href="licenses.html" class="menu-item">スキル</a>
-            <a href="#blog" class="menu-item">Coming Soon</a>
-            <a href="#contact" class="menu-item">Coming Soon</a>
+            <a href="works.html" class="menu-item">制作物など？？</a>
+            <!-- <a href="#contact" class="menu-item">Coming Soon</a> -->
         </div>
     </section>
 

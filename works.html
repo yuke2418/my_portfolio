@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Works | My Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- ゆったりした丸い書体（Kiwi Maru） -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&display=swap">
+    <style>
+        /* 全体の設定 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kiwi Maru', serif;
+            color: #000000;
+            line-height: 1.8;
+        }
+
+        /* 🎨 ドット絵の背景
+           works-bg.png という名前の画像を、このHTMLと同じ場所に置くと表示されます */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-color: #f4efe6;              /* 画像がないときの色 */
+            background-image: url('works-bg.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            image-rendering: pixelated;             /* ドットをぼかさずくっきり拡大 */
+        }
+
+        /* 白フチ（メインページと同じ） */
+        .sns-icon,
+        .back-link,
+        .name-title,
+        .sub-text,
+        .scroll-arrow,
+        .works-section h2 {
+            text-shadow:
+                1px  1px 0 #fff, -1px  1px 0 #fff,
+                1px -1px 0 #fff, -1px -1px 0 #fff,
+                0px  1px 0 #fff,  0px -1px 0 #fff,
+                1px  0px 0 #fff, -1px  0px 0 #fff;
+        }
+
+        /* 左上の戻るリンク */
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            color: #000000;
+            text-decoration: none;
+        }
+
+        /* 右上のSNSアイコン */
+        .sns-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .sns-icon {
+            font-size: 1.8rem;
+            color: #000000;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .sns-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* 最初の画面 */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .name-title {
+            font-size: clamp(3.5rem, 15vw, 8rem); /* 画面幅に合わせて自動調整 */
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            transform: rotate(-6deg);
+            user-select: none;
+        }
+
+        .sub-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            transform: rotate(-6deg);
+            margin-top: 10px;
+        }
+
+        .scroll-arrow {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            animation: float 3s ease-in-out infinite; /* ゆっくりふわふわ */
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, 0); }
+            50%      { transform: translate(-50%, -8px); }
+        }
+
+        /* 作品のセクション */
+        .works-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 80px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .works-section h2 {
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+        }
+
+        /* カードは縦に並べる */
+        .works-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .work-card {
+            padding: 20px;
+            border: 1px solid #000000;
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.75);
+            transition: transform 0.3s ease;
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 作品画像の場所 */
+        .work-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            aspect-ratio: 16 / 9;
+            margin-bottom: 15px;
+            border: 1px dashed #000000;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .work-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* 画像を切らずに全体を表示 */
+        }
+
+        .work-card h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← HOME</a>
+
+    <div class="sns-container">
+        <a href="https://x.com/yuke_oecu" target="_blank" rel="noopener noreferrer" class="sns-icon" aria-label="X">
+            <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="https://instagram.com/yusuke.u2006" target="_blank" rel="noopener noreferrer" class="sns-icon" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+    </div>
+
+    <section class="hero-section">
+        <div>
+            <h1 class="name-title">WORKS</h1>
+            <p class="sub-text">つくったもの置き場</p>
+        </div>
+        <div class="scroll-arrow">▼ Scroll Down</div>
+    </section>
+
+    <section class="works-section">
+        <h2>DESIGN</h2>
+        <div class="works-container">
+
+            <!-- ▼ 作品1つ分。増やすときはここをコピー -->
+            <article class="work-card">
+                <div class="work-image">
+                    <!-- 画像を入れるときは、下の文字を消して次の形にする
+                         <img src="design1.png" alt="作品の説明"> -->
+                    <img src="prokun2.png" alt="プロ君">
+                </div>
+                <h3>プロ君</h3>
+                <p>所属サークルであるプログラミング研究会の公式キャラクターです。原案デザインを担当～</p>
+            </article>
+            <!-- ▲ ここまで -->
+
+            <article class="work-card">
+                <div class="work-image">
+                    <img src="nagano-rogo.png" alt="永野研ロゴ">
+                </div>
+                <h3>永野研ロゴ</h3>
+                <p>自分が所属している研究室のロゴです。研究室で行われている、医療系とプロジェクションマッピングの要素を入れたつもりなんです...むずかしー（※ちゃんと先生には許可とってますよ）</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!--
+    <section class="works-section">
+        <h2>APPS</h2>
+        <div class="works-container">
+            <article class="work-card">
+                <div class="work-image">Coming Soon</div>
+                <h3>アプリ準備中</h3>
+                <p>できたらここに載せます</p>
+            </article>
+        </div>
+    </section>
+    -->>
+
+</body>
+</html>
